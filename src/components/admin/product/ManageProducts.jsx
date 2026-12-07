@@ -13,7 +13,7 @@ export default function ManageProducts() {
       console.log(error);
     }
   };
-
+   
 	useEffect(() => {
     getAllProducts();
   }, []);
@@ -106,58 +106,53 @@ export default function ManageProducts() {
             <th>Product</th>
             <th>Category</th>
             <th>Renter</th>
-            <th>Price/day</th>
-            <th>Availability</th>
+           
             <th>Status</th>
             <th>Actions</th>
           </tr>
         </thead>
-        <tbody>
-          	{products.map((product) => (
-          <tr className="p1" data-status="approved">
-            <td>1</td>
-            <td>
-              <div className="d-flex align-items-center gap-2">
-                <img
-                  className="tbl-img"
-                  src="https://loremflickr.com/640/480/dslr,camera?lock=11"
-                  alt=""
-                  loading="lazy"
-                />
-                <strong>{product.title}</strong>
-              </div>
-            </td>
-            <td>Electronics</td>
-            <td>Rahul Sharma</td>
-            <td>₹1,200</td>
-            <td>
-              <span className="badge-soft bs-success">Available</span>
-            </td>
-            <td>
-              <span className="badge-soft bs-info">Approved</span>
-            </td>
-            <td className="text-nowrap">
-              <a
-                className="btn btn-sm btn-outline-secondary action-btn"
-                href="#view-pr-1"
-                title="View"
-              >
-                <i className="bi bi-eye" />
-              </a>{" "}
-              <a
-                className="btn btn-sm btn-outline-danger action-btn"
-                href="#confirm-delete"
-                title="Delete"
-              >
-                <i className="bi bi-trash" />
-              </a>
-            </td>
-          </tr>
+        
+<tbody>
+  {products.map((product, index) => (
+    <tr key={product._id}>
+      <td>{product.prodID}</td>
 
-         ))}
+      <td>
+        <div className="d-flex align-items-center gap-2">
+          <img
+            src={product.image || "/default-image.png"}
+            alt=""
+            style={{
+              height: "40px",
+              width: "40px",
+              objectFit: "cover",
+              borderRadius: "5px",
+            }}
+          />
+          <strong>{product.title}</strong>
+        </div>
+      </td>
 
-       
-        </tbody>
+      <td>{product.category_id?.name || "N/A"}</td>
+
+      <td>Renter Name</td>
+
+      
+
+      <td>
+        <span className="badge-soft bs-info">
+          {product.status}
+        </span>
+      </td>
+
+      <td className="text-nowrap">
+        <button className="btn btn-sm btn-navy" data-action="approve">Approve</button>
+		<button className="btn btn-sm btn-outline-danger" data-action="reject">Reject</button>
+      </td>
+    </tr>
+  ))}
+</tbody>
+
       </table>
     </div>
     <div className="tbl-footer">

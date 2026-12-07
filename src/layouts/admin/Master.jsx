@@ -3,7 +3,7 @@ import AdminHeader from "./AdminHeader";
 import AdminSidebar from "./AdminSidebar";
 
 
-export default function AdminLayout() {
+export default function Master() {
     return (
         <>
    
