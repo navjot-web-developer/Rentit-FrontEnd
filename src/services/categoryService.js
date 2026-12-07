@@ -1,8 +1,9 @@
 import axios from 'axios'
 import { ADMIN_BASE_URL, CATEGORY_ALL,CATEGORY_ADD,CATEGORY_SINGLE_DATA,CATEGORY_UPDATE,CATEGORY_DELETE,CATEGORY_CHANGE_STATUS} from '../endpoints'
+import { getToken } from "./authService";
 
 export const categoryAll = async (data) => {
-    const response = await axios.post(ADMIN_BASE_URL + CATEGORY_ALL, data)
+    const response = await axios.post(ADMIN_BASE_URL + CATEGORY_ALL, data,{headers: getToken()})
     return response.data
 }
 export const singleCategory = async (data) => {

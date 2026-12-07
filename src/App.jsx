@@ -3,7 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 import Login from './components/auth/Login';
-
+import UserLogin from './components/auth/UserLogin';
 // Admin Imports
 import Master from './layouts/Admin/Master';
 import AdminDashboard from './components/admin/dashboard/Dashboard';
@@ -38,7 +38,7 @@ function App() {
 
                     {/* Login */}
                     <Route path='/login' element={<Login />} />
-
+                    <Route path='/renter/login' element={<UserLogin />} />
                     {/* Admin Routes */}
                     <Route path='/' element={<Master />}>
                         <Route index element={<AdminDashboard />} />

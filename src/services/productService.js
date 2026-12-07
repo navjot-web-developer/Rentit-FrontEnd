@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { ADMIN_BASE_URL, RENTER_BASE_URL, PRODUCTS_ALL,PRODUCT_ADD } from '../endpoints'
+import { ADMIN_BASE_URL, RENTER_BASE_URL, PRODUCTS_ALL,PRODUCT_ADD,RENTER_PRODUCTS_ALL} from '../endpoints'
 
 //FOR Admin
 export const productsAll = async (data) => {
