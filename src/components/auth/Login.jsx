@@ -19,7 +19,7 @@ export default function Login() {
             }
 
             const res = await login(payload)
-
+			
             console.log("Res: ", res)
         }catch(err){
             console.log(err)

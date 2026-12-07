@@ -1,11 +1,12 @@
 export const BASE_URL = 'http://localhost:3001'
 
 export const ADMIN_BASE_URL = BASE_URL + '/apis'
+export const RENTER_BASE_URL = BASE_URL + '/renter'
 //export const CUSTOMER_BASE_URL = BASE_URL + '/api'
 
 export const LOGIN = '/login'
 export const REGISTER = '/register'
-
+//Admin URLS
 export const CATEGORY_ALL = '/category/all'
 export const CATEGORY_ADD = '/category/add'
 export const CATEGORY_SINGLE_DATA = '/category/getSingleCategory'  
@@ -20,4 +21,11 @@ export const SUB_CATEGORY_UPDATE = '/subcategory/updateSubCategory'
 export const SUB_CATEGORY_DELETE = '/subcategory/deleteSubCategory'
 export const SUB_CATEGORY_CHANGE_STATUS = '/subcategory/changeStatus' 
 
-export const PRODUCT_ALL = '/product/all'
+export const PRODUCTS_ALL = '/product/all'
+
+
+
+
+//Renter URLs
+export const PRODUCT_ADD = '/products/add'
+export const RENTER_PRODUCTS_ALL = '/product/all'

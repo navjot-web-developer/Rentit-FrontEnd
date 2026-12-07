@@ -1,52 +1,93 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import toast, { Toaster } from 'react-hot-toast';
-import Login from './components/auth/Login'
-import Master from './layouts/Admin/Master'
-import AdminDashboard from './components/admin/dashboard/Dashboard'
-import ManageCategory from './components/admin/Category/ManageCategory'
-import ManageSubCategory from './components/admin/subcategory/ManageSubCategory'
-import AddCategory from './components/admin/Category/AddCategory'
 
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 
-import ManageProduct from './components/admin/product/ManageProducts'
+import Login from './components/auth/Login';
+
+// Admin Imports
+import Master from './layouts/Admin/Master';
+import AdminDashboard from './components/admin/dashboard/Dashboard';
+import ManageCategory from './components/admin/Category/ManageCategory';
+import ManageSubCategory from './components/admin/subcategory/ManageSubCategory';
+import ManageProduct from './components/admin/product/ManageProducts';
+import ManageRenters from './components/admin/renter/ManageRenters';
+import ManageBuyers from './components/admin/buyer/ManageBuyers';
+import ManageBooking from './components/admin/Booking/ManageBooking';
+import ManagePayments from './components/admin/payment/ManagePayments';
+import ManageReviews from './components/admin/review/ManageReviews';
+import ManageProfile from './components/admin/profile/ManageProfile';
+import ManageSupport from './components/admin/support/ManageSupport';
+import ManageReports from './components/admin/reports/ManageReports';
+
+// Renter Imports
+import RenterMaster from './layouts/Renter/RenterMaster';
+import RenterDashboard from './components/renter/dashboard/ManageDashboard';
+import AddProduct from './components/renter/product/AddProduct';
+import RenterProduct from './components/renter/product/ManageProduct';
+import RenterEarning from './components/renter/earning/ManageEarning';
+import RenterRating from './components/renter/rating/Rating';
+import RenterProfile from './components/renter/renterProfile/RenterProfile';
+import RenterBooking from './components/renter/booking/ManageBooking';
+import BookingRequest from './components/renter/booking/BookingRequest';
 
 function App() {
+    return (
+        <>
+            <BrowserRouter>
+                <Routes>
 
+                    {/* Login */}
+                    <Route path='/login' element={<Login />} />
 
-  return (
-    <>
+                    {/* Admin Routes */}
+                    <Route path='/' element={<Master />}>
+                        <Route index element={<AdminDashboard />} />
 
-      <BrowserRouter>
+                        <Route path='category/list' element={<ManageCategory />} />
+                        <Route path='sub-category/list' element={<ManageSubCategory />} />
+                        <Route path='product/list' element={<ManageProduct />} />
+                        <Route path='renters/list' element={<ManageRenters />} />
+                        <Route path='buyers/list' element={<ManageBuyers />} />
+                        <Route path='booking/list' element={<ManageBooking />} />
+                        <Route path='payments/list' element={<ManagePayments />} />
+                        <Route path='reviews/list' element={<ManageReviews />} />
+                        <Route path='profile' element={<ManageProfile />} />
+                        <Route path='support' element={<ManageSupport />} />
+                        <Route path='reports' element={<ManageReports />} />
+                    </Route>
 
+                    {/* Renter Routes */}
+                    <Route path='/renter' element={<RenterMaster />}>
 
-        <Routes>
+                        {/* Dashboard */}
+                        <Route index element={<RenterDashboard />} />
+                        <Route path='dashboard' element={<RenterDashboard />} />
 
-          <Route path='/login' element={<Login/>}></Route>
-           <Route path='/' element={<Master/>}>
-          
-			//Category 
-            <Route path='/' element={<AdminDashboard/>}></Route>
-            <Route path='/category/list' element={<ManageCategory/>}></Route>
-            <Route path='/category/add' element={<AddCategory/>}></Route>
-			
-			//Subcategory
-			
-            <Route path='/sub-category/list' element={<ManageSubCategory/>}></Route>
-            
-			
-			<Route path='/product/list' element={<ManageProduct/>}></Route>
-		  
-		  
-          </Route>
-        
+                        {/* Products */}
+                        <Route path='product/add' element={<AddProduct />} />
+                        <Route path='product/list' element={<RenterProduct />} />
 
-        </Routes>
+                        {/* Earnings */}
+                        <Route path='earning' element={<RenterEarning />} />
 
-      </BrowserRouter>
+                        {/* Ratings */}
+                        <Route path='rating' element={<RenterRating />} />
 
-     <Toaster />
-    </>
-  )
+                        {/* Profile */}
+                        <Route path='profile' element={<RenterProfile />} />
+
+                        {/* Bookings */}
+                        <Route path='booking/list' element={<RenterBooking />} />
+                        <Route path='booking/request' element={<BookingRequest />} />
+
+                    </Route>
+
+                </Routes>
+            </BrowserRouter>
+
+            <Toaster />
+        </>
+    );
 }
 
-export default App
+export default App;

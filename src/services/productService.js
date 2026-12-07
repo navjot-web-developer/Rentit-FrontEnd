@@ -1,13 +1,21 @@
 import axios from 'axios'
-import { ADMIN_BASE_URL, PRODUCT_ALL } from '../endpoints'
+import { ADMIN_BASE_URL, RENTER_BASE_URL, PRODUCTS_ALL,PRODUCT_ADD } from '../endpoints'
 
-export const productAll = async (data) => {
-    const response = await axios.post(ADMIN_BASE_URL + PRODUCT_ALL, data)
+//FOR Admin
+export const productsAll = async (data) => {
+    const response = await axios.post(ADMIN_BASE_URL + PRODUCTS_ALL, data)
     return response.data
 }
-/*export const addSubCategory = async (data) => {
-    const response = await axios.post(ADMIN_BASE_URL + SUB_CATEGORY_ADD, data)
+
+
+//For Renter
+export const renter_productsAll = async (data) => {
+    const response = await axios.post(RENTER_BASE_URL + RENTER_PRODUCTS_ALL, data)
+    return response.data
+}
+export const addProduct = async (data) => {
+    const response = await axios.post(RENTER_BASE_URL + PRODUCT_ADD, data)
     return response.data
 	
 	
-}*/
+}
