@@ -5,14 +5,14 @@ import { Toaster } from 'react-hot-toast';
 import Login from './components/auth/Login';
 import UserLogin from './components/auth/UserLogin';
 // Admin Imports
-import Master from './layouts/Admin/Master';
+import Master from './layouts/admin/Master';
 import AdminDashboard from './components/admin/dashboard/Dashboard';
-import ManageCategory from './components/admin/Category/ManageCategory';
+import ManageCategory from './components/admin/category/ManageCategory';
 import ManageSubCategory from './components/admin/subcategory/ManageSubCategory';
 import ManageProduct from './components/admin/product/ManageProducts';
 import ManageRenters from './components/admin/renter/ManageRenters';
 import ManageBuyers from './components/admin/buyer/ManageBuyers';
-import ManageBooking from './components/admin/Booking/ManageBooking';
+import ManageBooking from './components/admin/booking/ManageBooking';
 import ManagePayments from './components/admin/payment/ManagePayments';
 import ManageReviews from './components/admin/review/ManageReviews';
 import ManageProfile from './components/admin/profile/ManageProfile';
@@ -20,7 +20,7 @@ import ManageSupport from './components/admin/support/ManageSupport';
 import ManageReports from './components/admin/reports/ManageReports';
 
 // Renter Imports
-import RenterMaster from './layouts/Renter/RenterMaster';
+import RenterMaster from './layouts/renter/RenterMaster';
 import RenterDashboard from './components/renter/dashboard/ManageDashboard';
 import AddProduct from './components/renter/product/AddProduct';
 import EditProduct from './components/renter/product/EditProduct';
