@@ -1,22 +1,47 @@
 import { useState, useEffect } from "react";
-import { productsAll } from "../../../services/productService";
+import toast from "react-hot-toast";
+import { productsAll,productUpdateStatus } from "../../../services/productService";
+ 
 
 export default function ManageProducts() {
   const [products, setProducts] = useState([]);
+  const [status, setstatus] = useState(null);
 
   const getAllProducts = async () => {
     try {  
-      const res = await productsAll({});
+      let data={}
+      if(status!=null){
+        data={
+        status:status
+      }
+      }
+      const res = await productsAll(data);
        
       setProducts(res.data);
     } catch (error) {
       console.log(error);
     }
   };
+  	const statusUpdate= async(_id,status)=>{
+
+		 try {
+			  const res = await productUpdateStatus({_id:_id,status:status});
+			   
+         if (res.success === true) {
+            toast.success(res.message);
+            getAllProducts();
+          } else {
+            toast.error(res.message);
+          }
+
+			} catch (error) {
+			  console.log(error);
+			}
+	}
    
 	useEffect(() => {
     getAllProducts();
-  }, []);
+  }, [status]);
   
   
 
@@ -34,44 +59,7 @@ export default function ManageProducts() {
     <div className="d-flex flex-wrap gap-2" />
   </div>
   <div className="panel-card tblwrap">
-    <input
-      type="radio"
-      name="f-pr"
-      id="f-pr-all"
-      className="hide-input fr f-all"
-      defaultChecked=""
-    />
-    <input
-      type="radio"
-      name="f-pr"
-      id="f-pr-approved"
-      className="hide-input fr f-approved"
-    />
-    <input
-      type="radio"
-      name="f-pr"
-      id="f-pr-pending"
-      className="hide-input fr f-pending"
-    />
-    <input
-      type="radio"
-      name="f-pr"
-      id="f-pr-rejected"
-      className="hide-input fr f-rejected"
-    />
-    <input
-      type="radio"
-      name="p-pr"
-      id="p-pr-1"
-      className="hide-input pr pg-1"
-      defaultChecked=""
-    />
-    <input
-      type="radio"
-      name="p-pr"
-      id="p-pr-2"
-      className="hide-input pr pg-2"
-    />
+   
     <div className="tbl-toolbar">
       <form className="search-box" role="search" method="get">
         <i className="bi bi-search" />
@@ -84,21 +72,33 @@ export default function ManageProducts() {
         />
       </form>
       <div className="d-flex flex-wrap gap-2 fl-group">
-        <label htmlFor="f-pr-all" className="fl fl-all">
+        <label onClick={(()=>{
+          setstatus(null)
+          
+        })} htmlFor="f-pr-all" className="fl fl-all">
           All
         </label>
-        <label htmlFor="f-pr-approved" className="fl fl-approved">
+        <label onClick={(()=>{
+          setstatus("approved")
+          
+        })} htmlFor="f-pr-approved" className="fl fl-approved">
           Approved
         </label>
-        <label htmlFor="f-pr-pending" className="fl fl-pending">
+        <label onClick={(()=>{
+          setstatus("pending")
+          
+        })} htmlFor="f-pr-pending" className="fl fl-pending">
           Pending
         </label>
-        <label htmlFor="f-pr-rejected" className="fl fl-rejected">
+        <label onClick={(()=>{
+          setstatus("rejected")
+          
+        })} htmlFor="f-pr-rejected" className="fl fl-rejected">
           Rejected
         </label>
       </div>
     </div>
-    <div className="table-responsive tbl">
+    <div className="table-responsive ">
       <table className="table table-hover mb-0">
         <thead>
           <tr>
@@ -140,15 +140,33 @@ export default function ManageProducts() {
       
 
       <td>
-        <span className="badge-soft bs-info">
-          {product.status}
-        </span>
+        <span className={`badge-soft ${
+          product.status === "approved"
+              ? "bs-success text-success"
+              : product.status === "rejected"
+              ? "bs-danger text-danger"
+              : "bs-warning text-warning"
+      }`}>
+          {product.status.charAt(0).toUpperCase() + product.status.slice(1)}
+      </span>
       </td>
 
       <td className="text-nowrap">
-        <button className="btn btn-sm btn-navy" data-action="approve">Approve</button>
-		<button className="btn btn-sm btn-outline-danger" data-action="reject">Reject</button>
-      </td>
+          {product.status === "pending" ? (
+            <>
+              <button className="btn btn-sm btn-outline-success" onClick={()=>statusUpdate(product._id,"approved")} data-action="approve">
+                Approve
+              </button>
+              <button className="btn btn-sm btn-outline-danger" onClick={()=>statusUpdate(product._id,"rejected")} data-action="reject">
+                Reject
+              </button>
+            </>
+          ) : product.status === "approved" ? (
+            <button className="btn btn-sm btn-outline-danger"  onClick={()=>statusUpdate(product._id,"rejected")} data-action="reject">
+              Reject
+            </button>
+          ) : null}
+        </td>
     </tr>
   ))}
 </tbody>

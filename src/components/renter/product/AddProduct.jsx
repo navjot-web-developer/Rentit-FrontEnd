@@ -2,8 +2,8 @@
 import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import { addProduct } from "../../../services/productService";
-import { categoryAll } from "../../../services/categoryService";
-import { subcategoryAll} from "../../../services/subcategoryService";
+import { categoryMinData } from "../../../services/categoryService";
+import { getListAccToCategory} from "../../../services/subcategoryService";
 
 export default function AddProduct() {
 
@@ -32,7 +32,7 @@ export default function AddProduct() {
   // Get All Categories API
     const getCategories = async () => {
         try {
-            const res = await categoryAll({});
+            const res = await categoryMinData({});
 
             if (res.success === true) {
                 setCategories(res.data || []);
@@ -46,9 +46,9 @@ export default function AddProduct() {
         }
     };
      
-  const getAllSubCategories = async () => {
+  const getAllSubCategories = async (category_id) => {
     try {
-      const res = await subcategoryAll({});
+      const res = await getListAccToCategory({category_id:category_id});
     
       setSubCategories(res.data);
     } catch (error) {
@@ -170,9 +170,10 @@ export default function AddProduct() {
   };
 useEffect(() => {
   getCategories();
-    getAllSubCategories();
-  }, []);
+    getAllSubCategories(formData.category_id);
+  }, [formData.category_id]);
   return (
+    <>  
     <main className="content">
 
       {/* Header */}
@@ -265,7 +266,7 @@ useEffect(() => {
                       required
                     >
                       <option value="">Select Sub-Category</option>
-                        {subcategories.map((subcategory) => (
+                        {subcategories?.map((subcategory) => (
                                                 <option
                                                     key={subcategory._id}
                                                     value={subcategory._id}
@@ -314,10 +315,7 @@ useEffect(() => {
 
               <div className="card-head">
                 <h5>Product Images</h5>
-
-                <small className="text-muted">
-                  Choose several files – first image is cover
-                </small>
+ 
               </div>
 
               <div className="card-body-pad">
@@ -466,7 +464,8 @@ useEffect(() => {
                       <option value="not_available">Not available</option>
                     </select>
                   </div>
-
+                   {formData.avalability === "rent" && (
+                    <>
                   <div className="col-md-6">
                     <label className="form-label">Available From</label>
 
@@ -492,7 +491,8 @@ useEffect(() => {
                       required
                     />
                   </div>
-
+                  </>
+                )}
                 </div>
               </div>
             </div>
@@ -573,5 +573,6 @@ useEffect(() => {
       </form>
 
     </main>
+    </>
   );
 }

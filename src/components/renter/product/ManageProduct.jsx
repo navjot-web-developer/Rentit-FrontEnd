@@ -1,24 +1,63 @@
 import { useState, useEffect } from "react";
-import { renter_productsAll } from "../../../services/productService";
-
+import { renter_productsAll, deleteProduct} from "../../../services/productService";
+import Swal from 'sweetalert2'
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function ManageProducts() {
   const [products, setProducts] = useState([]);
-
+  const [status, setstatus] = useState(null);
+    const navigate = useNavigate();
   const getAllProducts = async () => {
     try {  
-      const res = await renter_productsAll({});
-       
+
+        let data={}
+      if(status!=null){
+        data={
+        status:status
+      }
+      }
+      const res = await renter_productsAll(data);
       setProducts(res.data);
+
     } catch (error) {
       console.log(error);
     }
   };
    
+  const permanentDelete = async (_id)=>{
+		 try {
+			 const result = await Swal.fire({
+				  title: "Are you sure?",
+				  text: "You won't be able to revert this!",
+				  icon: "warning",
+				  showCancelButton: true,
+				  confirmButtonColor: "#3085d6",
+				  cancelButtonColor: "#d33",
+				  confirmButtonText: "Yes, delete it!"
+				})
+				
+				  if (result.isConfirmed){
+					  
+					  Swal.fire({
+						title: "Deleted!",
+						text: "Product has been deleted.",
+						icon: "success"
+					  });
+					   const res = await deleteProduct({_id:_id});
+						
+				  }
+			
+			 
+			 
+		  getAllProducts();
+		} catch (error) {
+		  console.log(error);
+		}
+	}
 	useEffect(() => {
     getAllProducts();
-  }, []);
+  }, [status]);
   
   
 
@@ -41,44 +80,7 @@ export default function ManageProducts() {
 </div>
   </div>
   <div className="panel-card tblwrap">
-    <input
-      type="radio"
-      name="f-pr"
-      id="f-pr-all"
-      className="hide-input fr f-all"
-      defaultChecked=""
-    />
-    <input
-      type="radio"
-      name="f-pr"
-      id="f-pr-approved"
-      className="hide-input fr f-approved"
-    />
-    <input
-      type="radio"
-      name="f-pr"
-      id="f-pr-pending"
-      className="hide-input fr f-pending"
-    />
-    <input
-      type="radio"
-      name="f-pr"
-      id="f-pr-rejected"
-      className="hide-input fr f-rejected"
-    />
-    <input
-      type="radio"
-      name="p-pr"
-      id="p-pr-1"
-      className="hide-input pr pg-1"
-      defaultChecked=""
-    />
-    <input
-      type="radio"
-      name="p-pr"
-      id="p-pr-2"
-      className="hide-input pr pg-2"
-    />
+ 
     <div className="tbl-toolbar">
       <form className="search-box" role="search" method="get">
         <i className="bi bi-search" />
@@ -91,16 +93,28 @@ export default function ManageProducts() {
         />
       </form>
       <div className="d-flex flex-wrap gap-2 fl-group">
-        <label htmlFor="f-pr-all" className="fl fl-all">
+       <label onClick={(()=>{
+          setstatus(null)
+          
+        })} htmlFor="f-pr-all" className="fl fl-all">
           All
         </label>
-        <label htmlFor="f-pr-approved" className="fl fl-approved">
+        <label onClick={(()=>{
+          setstatus("approved")
+          
+        })} htmlFor="f-pr-approved" className="fl fl-approved">
           Approved
         </label>
-        <label htmlFor="f-pr-pending" className="fl fl-pending">
+        <label onClick={(()=>{
+          setstatus("pending")
+          
+        })} htmlFor="f-pr-pending" className="fl fl-pending">
           Pending
         </label>
-        <label htmlFor="f-pr-rejected" className="fl fl-rejected">
+        <label onClick={(()=>{
+          setstatus("rejected")
+          
+        })} htmlFor="f-pr-rejected" className="fl fl-rejected">
           Rejected
         </label>
       </div>
@@ -147,15 +161,26 @@ export default function ManageProducts() {
       
 
       <td>
-        <span className="badge-soft bs-info">
-          {product.status}
-        </span>
+         <span className={`badge-soft ${
+          product.status === "approved"
+              ? "bs-success text-success"
+              : product.status === "rejected"
+              ? "bs-danger text-danger"
+              : "bs-warning text-warning"
+      }`}>
+          {product.status.charAt(0).toUpperCase() + product.status.slice(1)}
+      </span>
       </td>
 
       <td className="text-nowrap">
-        <button className="btn btn-sm btn-navy" data-action="approve">Approve</button>
-		<button className="btn btn-sm btn-outline-danger" data-action="reject">Reject</button>
-      </td>
+   <button className="btn btn-sm btn-outline-primary " onClick={() => navigate(`/renter/product/edit/${product._id}`)} title="Edit">
+	  <i className="bi bi-pencil"></i>
+	  </button>
+    <button className="btn btn-sm btn-outline-primary " title="view">
+	  <i className="bi bi-eye"></i>
+	  </button>
+	   <button className="btn btn-sm btn-outline-danger action-btn"  onClick={()=>permanentDelete(product._id)} title="Delete"><i className="bi bi-trash"></i></button>
+	  </td>
     </tr>
   ))}
 </tbody>

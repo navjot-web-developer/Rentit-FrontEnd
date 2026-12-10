@@ -62,3 +62,56 @@ body.panel-admin .sidebar .nav-item-link.logout:hover { background: #3f1d1d; }
 .form-switch .form-check-input:focus {
     box-shadow: none !important;
 }
+
+
+
+  :root { --primary:#059669; --primary-dark:#047857; --primary-soft:#ecfdf5; --accent:#f59e0b; --ink:#111827; --muted:#6b7280; --border:#e5e7eb; }
+    * { box-sizing: border-box; }
+    body { font-family:'Poppins','Segoe UI',system-ui,sans-serif; color:var(--ink); margin:0; min-height:100vh; background:#f6f8f7; }
+    .wrap { display:grid; grid-template-columns: 1.05fr 1fr; min-height:100vh; }
+    /* left brand panel */
+    .side { position:relative; color:#fff; padding:56px 64px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;
+      background: linear-gradient(160deg,#064e3b 0%,#047857 55%,#059669 100%); }
+    .side::before, .side::after { content:''; position:absolute; border-radius:50%; background:rgba(255,255,255,.07); }
+    .side::before { width:420px; height:420px; right:-140px; top:-120px; }
+    .side::after { width:300px; height:300px; left:-100px; bottom:-90px; background:rgba(245,158,11,.18); }
+    .side > * { position:relative; z-index:1; }
+    .brand { display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font-weight:700; font-size:1.6rem; }
+    .brand svg { width:44px; height:44px; }
+    .side h1 { color:#fff; font-weight:800; font-size:clamp(2rem,3.4vw,3rem); line-height:1.15; margin:0 0 14px; }
+    .side h1 span { color:#fcd34d; }
+    .side p { color:rgba(255,255,255,.8); font-size:1.05rem; max-width:440px; }
+    .perks { list-style:none; padding:0; margin:28px 0 0; }
+    .perks li { display:flex; align-items:center; gap:12px; margin-bottom:14px; color:rgba(255,255,255,.92); }
+    .perks i { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:rgba(255,255,255,.14); }
+    .side small { color:rgba(255,255,255,.6); }
+    /* form card */
+    .main { display:grid; place-items:center; padding:32px 20px; }
+    .card-login { width:100%; max-width:430px; background:#fff; border-radius:22px; padding:40px 36px; box-shadow:0 20px 60px rgba(6,78,59,.12); border:1px solid #eef2f0; }
+    .badge-admin { display:inline-flex; align-items:center; gap:6px; background:var(--primary-soft); color:var(--primary-dark); font-weight:600; font-size:.78rem; padding:6px 12px; border-radius:999px; letter-spacing:.3px; }
+    .card-login h2 { color:var(--ink); font-weight:800; margin:16px 0 4px; font-size:1.75rem; }
+    .form-label { font-weight:600; font-size:.88rem; }
+    .input-group-text { background:#fff; color:var(--muted); border-right:0; }
+    .form-control { border-left:0; padding:.7rem .85rem; }
+    .form-control:focus { box-shadow:none; border-color:var(--primary); }
+    .input-group:focus-within .input-group-text { border-color:var(--primary); }
+    .input-group:focus-within { box-shadow:0 0 0 .22rem rgba(5,150,105,.18); border-radius:.5rem; }
+    /* validation without JavaScript */
+    .invalid-feedback { display:none; }
+    .form-control:user-invalid { border-color:#dc3545; }
+    .input-group:has(.form-control:user-invalid) .input-group-text { border-color:#dc3545; }
+    .input-group:has(.form-control:user-invalid) ~ .invalid-feedback { display:block; }
+    .btn-brand { background:var(--primary); border-color:var(--primary); color:#fff; font-weight:600; padding:.75rem; border-radius:12px; }
+    .btn-brand:hover, .btn-brand:focus { background:var(--primary-dark); border-color:var(--primary-dark); color:#fff; }
+    a { color:var(--primary); text-decoration:none; font-weight:500; } a:hover { color:var(--primary-dark); text-decoration:underline; }
+    .form-check-input:checked { background-color:var(--primary); border-color:var(--primary); }
+    .secure { display:flex; gap:10px; align-items:flex-start; background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:12px; padding:10px 14px; font-size:.82rem; margin-top:22px; }
+    .secure i { color:var(--accent); margin-top:2px; }
+    @media (max-width: 991.98px) {
+      .wrap { grid-template-columns:1fr; }
+      .side { padding:28px 24px 34px; }
+      .side .perks, .side small, .side p { display:none; }
+      .side h1 { font-size:1.6rem; margin:18px 0 0; }
+      .side > div:nth-child(2) { margin:0; }
+      .main { margin-top:-24px; }
+    }

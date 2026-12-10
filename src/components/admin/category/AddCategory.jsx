@@ -25,7 +25,7 @@ export default function AddCategory({ show, onClose, onSuccess }) {
 
       const res = await addCategory(formData);
 
-      if (res.data.success === true) {
+      if (res.success === true) {
 
         toast.success("Category added successfully!");
 

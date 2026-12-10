@@ -23,6 +23,7 @@ import ManageReports from './components/admin/reports/ManageReports';
 import RenterMaster from './layouts/Renter/RenterMaster';
 import RenterDashboard from './components/renter/dashboard/ManageDashboard';
 import AddProduct from './components/renter/product/AddProduct';
+import EditProduct from './components/renter/product/EditProduct';
 import RenterProduct from './components/renter/product/ManageProduct';
 import RenterEarning from './components/renter/earning/ManageEarning';
 import RenterRating from './components/renter/rating/Rating';
@@ -65,6 +66,7 @@ function App() {
 
                         {/* Products */}
                         <Route path='product/add' element={<AddProduct />} />
+                        <Route path='product/edit/:id' element={<EditProduct />} />
                         <Route path='product/list' element={<RenterProduct />} />
 
                         {/* Earnings */}
