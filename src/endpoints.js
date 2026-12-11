@@ -1,5 +1,5 @@
 //export const BASE_URL = 'http://localhost:3001'
-export const BASE_URL = 'https://rentit-1-inmr.onrender.com/'
+export const BASE_URL = 'https://rentit-1-inmr.onrender.com'
 
 export const ADMIN_BASE_URL = BASE_URL + '/apis'
 export const RENTER_BASE_URL = BASE_URL + '/renter'
