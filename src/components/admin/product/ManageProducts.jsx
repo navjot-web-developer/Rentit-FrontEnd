@@ -1,202 +1,354 @@
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
-import { productsAll,productUpdateStatus } from "../../../services/productService";
- 
+import {
+  productsAll,
+  productUpdateStatus
+} from "../../../services/productService";
 
 export default function ManageProducts() {
   const [products, setProducts] = useState([]);
-  const [status, setstatus] = useState(null);
+  const [status, setStatus] = useState(null);
+  const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [updatingId, setUpdatingId] = useState(null);
 
   const getAllProducts = async () => {
-    try {  
-      let data={}
-      if(status!=null){
-        data={
-        status:status
-      }
-      }
+    try {
+      setLoading(true);
+
+      const data = status !== null ? { status } : {};
       const res = await productsAll(data);
-       
-      setProducts(res.data);
+
+      if (res.success === true) {
+        setProducts(res.data || []);
+      } else {
+        setProducts([]);
+      }
     } catch (error) {
       console.log(error);
+      toast.error("Unable to load products");
+    } finally {
+      setLoading(false);
     }
   };
-  	const statusUpdate= async(_id,status)=>{
 
-		 try {
-			  const res = await productUpdateStatus({_id:_id,status:status});
-			   
-         if (res.success === true) {
-            toast.success(res.message);
-            getAllProducts();
-          } else {
-            toast.error(res.message);
-          }
+  const statusUpdate = async (_id, newStatus) => {
+    try {
+      setUpdatingId(_id);
 
-			} catch (error) {
-			  console.log(error);
-			}
-	}
-   
-	useEffect(() => {
+      const res = await productUpdateStatus({
+        _id,
+        status: newStatus
+      });
+
+      if (res.success === true) {
+        toast.success(res.message);
+        getAllProducts();
+      } else {
+        toast.error(res.message);
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error("Something went wrong");
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  useEffect(() => {
     getAllProducts();
   }, [status]);
-  
-  
 
-	return(
-        <>
+  const filteredProducts = useMemo(() => {
+    return products.filter((product) => {
+      const category = product.category_id?.name || "";
+      const subcategory =
+        product.subcategory_id?.name ||
+        product.subCategory_id?.name ||
+        product.sub_category_id?.name ||
+        "";
 
-<main className="content">
-  <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <div>
-      <h1 className="page-title">Manage Products</h1>
-      <div className="text-muted small">
-        Review, approve and manage all listings
-      </div>
-    </div>
-    <div className="d-flex flex-wrap gap-2" />
-  </div>
-  <div className="panel-card tblwrap">
-   
-    <div className="tbl-toolbar">
-      <form className="search-box" role="search" method="get">
-        <i className="bi bi-search" />
-        <input
-          type="search"
-          name="q"
-          className="form-control"
-          placeholder="Search..."
-          aria-label="Search"
-        />
-      </form>
-      <div className="d-flex flex-wrap gap-2 fl-group">
-        <label onClick={(()=>{
-          setstatus(null)
-          
-        })} htmlFor="f-pr-all" className="fl fl-all">
-          All
-        </label>
-        <label onClick={(()=>{
-          setstatus("approved")
-          
-        })} htmlFor="f-pr-approved" className="fl fl-approved">
-          Approved
-        </label>
-        <label onClick={(()=>{
-          setstatus("pending")
-          
-        })} htmlFor="f-pr-pending" className="fl fl-pending">
-          Pending
-        </label>
-        <label onClick={(()=>{
-          setstatus("rejected")
-          
-        })} htmlFor="f-pr-rejected" className="fl fl-rejected">
-          Rejected
-        </label>
-      </div>
-    </div>
-    <div className="table-responsive ">
-      <table className="table table-hover mb-0">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Product</th>
-            <th>Category</th>
-            <th>Renter</th>
-           
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        
-<tbody>
-  {products.map((product, index) => (
-    <tr key={product._id}>
-      <td>{product.prodID}</td>
+      const searchText = [
+        product.prodID,
+        product.title,
+        category,
+        subcategory,
+        product.status
+      ].join(" ").toLowerCase();
 
-      <td>
-        <div className="d-flex align-items-center gap-2">
-          <img
-            src={product.image || "/default-image.png"}
-            alt=""
-            style={{
-              height: "40px",
-              width: "40px",
-              objectFit: "cover",
-              borderRadius: "5px",
-            }}
-          />
-          <strong>{product.title}</strong>
+      return searchText.includes(search.toLowerCase());
+    });
+  }, [products, search]);
+
+  const getRenterName = (product) => {
+    return (
+      product.userId?.name ||
+      product.renter_id?.name ||
+      product.renter?.name ||
+      "N/A"
+    );
+  };
+
+  const getSubcategoryName = (product) => {
+    return (
+      product.subcategory_id?.name ||
+      product.subCategory_id?.name ||
+      product.sub_category_id?.name ||
+      "N/A"
+    );
+  };
+
+  return (
+    <main className="category-content p-3 p-lg-4">
+
+      {/* Page Heading */}
+      <h1 className="h3 mb-1">Manage Products</h1>
+
+      <p className="small text-secondary mb-3">
+        Review, approve and manage all product listings.
+      </p>
+
+      {/* Product Card */}
+      <div className="card category-main-card mb-3">
+
+        {/* Toolbar */}
+        <div className="card-header bg-white py-3">
+
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h5 className="mb-0">
+              Products{" "}
+              <span className="badge bg-light text-dark">
+                {filteredProducts.length}
+              </span>
+            </h5>
+          </div>
+
+          <div className="row g-2 align-items-center">
+
+            {/* Search */}
+            <div className="col-lg-5">
+              <div className="input-group">
+                <span className="input-group-text bg-white">
+                  <i className="bi bi-search"></i>
+                </span>
+
+                <input
+                  type="search"
+                  className="form-control"
+                  placeholder="Search products..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+            </div>
+
+            {/* Status Filters */}
+            <div className="col-lg-7">
+              <div className="d-flex flex-wrap gap-2 justify-content-lg-end">
+
+                <button
+                  type="button"
+                  className={`btn btn-sm ${
+                    status === null
+                      ? "btn-dark"
+                      : "btn-outline-secondary"
+                  }`}
+                  onClick={() => setStatus(null)}
+                >
+                  All
+                </button>
+
+                <button
+                  type="button"
+                  className={`btn btn-sm ${
+                    status === "approved"
+                      ? "btn-success"
+                      : "btn-outline-success"
+                  }`}
+                  onClick={() => setStatus("approved")}
+                >
+                  Approved
+                </button>
+
+                <button
+                  type="button"
+                  className={`btn btn-sm ${
+                    status === "pending"
+                      ? "btn-warning"
+                      : "btn-outline-warning"
+                  }`}
+                  onClick={() => setStatus("pending")}
+                >
+                  Pending
+                </button>
+
+                <button
+                  type="button"
+                  className={`btn btn-sm ${
+                    status === "rejected"
+                      ? "btn-danger"
+                      : "btn-outline-danger"
+                  }`}
+                  onClick={() => setStatus("rejected")}
+                >
+                  Rejected
+                </button>
+
+              </div>
+            </div>
+          </div>
         </div>
-      </td>
 
-      <td>{product.category_id?.name || "N/A"}</td>
+        {/* Product Table */}
+        <div className="table-responsive">
+          <table className="table table-hover align-middle mb-0">
 
-      <td>Renter Name</td>
+            <thead>
+              <tr>
+                <th>PRODID</th>
+                <th>PRODUCT</th>
+                <th>CATEGORY</th>
+                <th>SUB-CATEGORY</th>
+                <th>RENTER</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
 
-      
+            <tbody>
+              {loading ? (
+                <tr>
+                  <td colSpan="7" className="text-center py-4">
+                    Loading products...
+                  </td>
+                </tr>
+              ) : filteredProducts.length > 0 ? (
+                filteredProducts.map((product) => (
+                  <tr key={product._id}>
 
-      <td>
-        <span className={`badge-soft ${
-          product.status === "approved"
-              ? "bs-success text-success"
-              : product.status === "rejected"
-              ? "bs-danger text-danger"
-              : "bs-warning text-warning"
-      }`}>
-          {product.status.charAt(0).toUpperCase() + product.status.slice(1)}
-      </span>
-      </td>
+                    <td className="text-nowrap">
+                      {product.prodID || "N/A"}
+                    </td>
 
-      <td className="text-nowrap">
-          {product.status === "pending" ? (
-            <>
-              <button className="btn btn-sm btn-outline-success" onClick={()=>statusUpdate(product._id,"approved")} data-action="approve">
-                Approve
-              </button>
-              <button className="btn btn-sm btn-outline-danger" onClick={()=>statusUpdate(product._id,"rejected")} data-action="reject">
-                Reject
-              </button>
-            </>
-          ) : product.status === "approved" ? (
-            <button className="btn btn-sm btn-outline-danger"  onClick={()=>statusUpdate(product._id,"rejected")} data-action="reject">
-              Reject
-            </button>
-          ) : null}
-        </td>
-    </tr>
-  ))}
-</tbody>
+                    <td>
+                      <div className="d-flex align-items-center gap-2">
+                        <img
+                          src={product.image || "/default-image.png"}
+                          alt={product.title || "Product"}
+                          style={{
+                            width: "48px",
+                            height: "48px",
+                            objectFit: "cover",
+                            borderRadius: "8px"
+                          }}
+                        />
 
-      </table>
-    </div>
-    <div className="tbl-footer">
-      <span>12 records</span>
-      <ul className="pagination pagination-sm mb-0 pager">
-        <li className="page-item">
-          <label className="page-link pl pl-1" htmlFor="p-pr-1">
-            1
-          </label>
-        </li>
-        <li className="page-item">
-          <label className="page-link pl pl-2" htmlFor="p-pr-2">
-            2
-          </label>
-        </li>
-      </ul>
-    </div>
-  </div>
-</main>
+                        <strong>{product.title || "N/A"}</strong>
+                      </div>
+                    </td>
 
+                    <td>
+                      {product.category_id?.name || "N/A"}
+                    </td>
 
+                    <td>
+                      {getSubcategoryName(product)}
+                    </td>
 
-</>
+                    <td>
+                      {getRenterName(product)}
+                    </td>
 
+                    <td>
+                      <span
+                        className={`badge ${
+                          product.status === "approved"
+                            ? "bg-success-subtle text-success"
+                            : product.status === "rejected"
+                            ? "bg-danger-subtle text-danger"
+                            : "bg-warning-subtle text-warning-emphasis"
+                        }`}
+                      >
+                        {product.status
+                          ? product.status.charAt(0).toUpperCase() +
+                            product.status.slice(1)
+                          : "Pending"}
+                      </span>
+                    </td>
 
+                    <td className="text-nowrap">
+                      {product.status === "pending" && (
+                        <>
+                          <button
+                            className="btn btn-sm btn-outline-success me-1"
+                            disabled={updatingId === product._id}
+                            onClick={() =>
+                              statusUpdate(product._id, "approved")
+                            }
+                          >
+                            Approve
+                          </button>
 
-)
+                          <button
+                            className="btn btn-sm btn-outline-danger"
+                            disabled={updatingId === product._id}
+                            onClick={() =>
+                              statusUpdate(product._id, "rejected")
+                            }
+                          >
+                            Reject
+                          </button>
+                        </>
+                      )}
 
+                      {product.status === "approved" && (
+                        <button
+                          className="btn btn-sm btn-outline-danger"
+                          disabled={updatingId === product._id}
+                          onClick={() =>
+                            statusUpdate(product._id, "rejected")
+                          }
+                        >
+                          Reject
+                        </button>
+                      )}
+
+                      {product.status === "rejected" && (
+                        <button
+                          className="btn btn-sm btn-outline-success"
+                          disabled={updatingId === product._id}
+                          onClick={() =>
+                            statusUpdate(product._id, "approved")
+                          }
+                        >
+                          Approve
+                        </button>
+                      )}
+                    </td>
+
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="7" className="text-center py-4 text-muted">
+                    No products found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+
+          </table>
+        </div>
+
+        {/* Footer */}
+        <div className="card-footer bg-white py-3">
+          <small className="text-muted">
+            Showing {filteredProducts.length} of {products.length} products
+          </small>
+        </div>
+
+      </div>
+    </main>
+  );
 }

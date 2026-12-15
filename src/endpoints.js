@@ -1,9 +1,9 @@
-//export const BASE_URL = 'http://localhost:3001'
-export const BASE_URL = 'https://rentit-1-inmr.onrender.com'
+export const BASE_URL = 'http://localhost:3001'
+//export const BASE_URL = 'https://rentit-1-inmr.onrender.com'
 
 export const ADMIN_BASE_URL = BASE_URL + '/apis'
 export const RENTER_BASE_URL = BASE_URL + '/renter'
-//export const CUSTOMER_BASE_URL = BASE_URL + '/api'
+//export const CUSTOMER_BASE_URL = BASE_URL + '/customer'
 
 export const LOGIN = '/login'
 export const REGISTER = '/register'
@@ -26,6 +26,11 @@ export const SUB_CATEGORY_CHANGE_STATUS = '/subcategory/changeStatus'
 
 export const PRODUCTS_ALL = '/product/all'
 export const PRODUCTS_UPDATE_STATUS = '/product/statusUpdate'
+
+//Manage Renters
+export const MANAGE_RENTERS = '/user/getAll'
+export const MANAGE_BUYERS = '/user/getAll'
+
 
 
 

@@ -1,0 +1,118 @@
+/* How it works section */
+
+.how-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.buyer-label {
+    color: #0f4c4a;
+    background: #e9faf3;
+}
+
+.renter-label {
+    color: #0f4c4a;
+    background: #e9faf3;
+}
+
+.how-heading {
+    font-size: 28px;
+    font-weight: 800;
+    color: #142f26;
+}
+
+.how-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.step-number {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.buyer-step .step-number {
+    background: #0f4c4a;
+}
+
+.renter-step .step-number {
+    background: #ff8a65;
+}
+
+.how-step h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #142f26;
+    margin-bottom: 8px;
+}
+
+.how-step p {
+    font-size: 16px;
+    color: #62666b;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* Buyer button */
+
+.buyer-btn {
+    background: #0f4c4a;
+    color: #fff;
+    border: 1px solid #0f4c4a;
+    border-radius: 10px;
+    padding: 8px 14px;
+}
+
+.buyer-btn:hover {
+    background: #007e5b;
+    color: #fff;
+}
+
+/* Renter button */
+
+.renter-btn {
+    background: transparent;
+    color: #ff8a65;
+    border: 1px solid #ff8a65;
+    border-radius: 10px;
+    padding: 8px 14px;
+}
+
+.renter-btn:hover {
+    background: #ff8a65;
+    color: #fff;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .how-heading {
+        font-size: 24px;
+    }
+
+    .how-step p {
+        font-size: 14px;
+    }
+}
+
+
+.card-img-top {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}

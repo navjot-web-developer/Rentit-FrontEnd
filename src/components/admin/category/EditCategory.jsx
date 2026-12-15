@@ -40,11 +40,11 @@ export default function EditCategory({show,onClose,onSuccess,categoryId}) {
 
 				const res = await editCategory(formData);
 
-				 if (res.data.status === true) {
+				 if (res.success === true) {
                     toast.success("Category updated successfully!");
 
                     onClose();
-                    onSuccess();
+                    onSuccess();  
                     } else {
                     toast.error("Failed to update category!");
                     }

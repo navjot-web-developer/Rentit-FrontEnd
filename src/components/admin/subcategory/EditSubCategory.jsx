@@ -199,7 +199,7 @@ export default function EditSubCategory({ show, onClose, onSuccess, subcategoryI
                                     className="btn btn-primary"
                                   
                                 >
-                                   Add Sub-Category
+                                   Update Sub-Category
                                 </button>
 
                             </div>

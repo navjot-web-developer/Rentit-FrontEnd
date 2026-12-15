@@ -6,14 +6,17 @@ import RenterSidebar from "./RenterSidebar";
 export default function RenterMaster() {
     return (
         <>
-   
+     <main>
+    
+         <div className="app">
                 <RenterSidebar></RenterSidebar>
-<label
-  htmlFor="sbToggle"
-  className="sidebar-backdrop"
-  aria-label="Close menu"
-/>
-                <div className="panel-main">
+                <label
+                htmlFor="sbToggle"
+                className="sidebar-backdrop"
+                aria-label="Close menu"
+                />
+               
+						 <div class="app-main">
 
                     <RenterHeader></RenterHeader>
 
@@ -21,7 +24,8 @@ export default function RenterMaster() {
 
                   
                 </div>
-
+ </div>
+ </main>
 
         </>
     )

@@ -1,0 +1,52 @@
+#catModal {
+    background: rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+}
+
+#catModal .modal-content {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#catModal .modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+#catModal .modal-title {
+    color: #104f4d;
+    font-weight: 600;
+}
+
+#catModal .modal-body {
+    padding: 20px;
+}
+
+#catModal .form-label {
+    font-size: 13px;
+    color: #333;
+}
+
+#catModal .form-control {
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+#catModal .form-control:focus {
+    border-color: #105451;
+    box-shadow: 0 0 0 3px rgba(16, 84, 81, 0.1);
+}
+
+#catModal .modal-footer {
+    padding: 14px 20px;
+    border-top: 1px solid #e5e5e5;
+}
+
+#catModal .btn-primary {
+    background: #105451;
+    border-color: #105451;
+}
+
+#catModal .btn-primary:hover {
+    background: #0b403e;
+}

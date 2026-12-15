@@ -50,84 +50,123 @@ export default function AddCategory({ show, onClose, onSuccess }) {
   if (!show) return null;
 
   return (
-    <div className="modal fade show d-block" id="catModal" tabIndex="-1">
 
-      <div className="modal-dialog modal-dialog-centered">
-        <div className="modal-content border-0">
+<>
+  <div
+    className="modal fade show d-block"
+    id="catModal"
+    tabIndex="-1"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addCategoryTitle"
+  >
+    <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 
-          <div className="modal-header">
-            <h5 className="modal-title fw-bold">
-              Add Category
-            </h5>
+      <div className="modal-content border-0">
 
-            <button
-              type="button"
-              className="btn-close"
-              onClick={onClose}
-            ></button>
-          </div>
+        {/* Modal Header */}
+        <div className="modal-header">
 
-          <form onSubmit={add_category}>
+          <h2
+            className="modal-title h5"
+            id="addCategoryTitle"
+          >
+            Add category
+          </h2>
 
-            <div className="modal-body">
+          <button
+            type="button"
+            className="btn-close"
+            onClick={onClose}
+            aria-label="Close"
+          />
 
-              <div className="row g-3">
+        </div>
 
-                {/* Category Name */}
-                <div className="col-md-12">
-                  <label className="form-label">
-                    Category Name
-                  </label>
+        {/* Form */}
+        <form onSubmit={add_category}>
 
-                  <input
-                    type="text"
-                    className="form-control"
-                    name="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                  />
-                </div>
+          <div className="modal-body">
 
-                {/* Description */}
-                <div className="col-md-12">
-                  <label className="form-label">
-                    Description
-                  </label>
+            <div className="row g-3">
 
-                  <textarea
-                    className="form-control"
-                    name="description"
-                    rows="2"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    required
-                  />
-                </div>
+              {/* Category Name */}
+              <div className="col-12">
 
-                {/* Image Upload */}
-                <div className="col-md-12">
-                  <label className="form-label">
-                    Category Image
-                  </label>
+                <label
+                  className="form-label fw-semibold"
+                  htmlFor="c1n"
+                >
+                  Name
+                </label>
 
-                  <input
-                    type="file"
-                    className="form-control"
-                    name="image"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files[0];
+                <input
+                  className="form-control"
+                  id="c1n"
+                  type="text"
+                  name="name"
+                  placeholder="Enter category name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
 
-                      if (file) {
-                        setImage(file);
-                        setPreview(URL.createObjectURL(file));
-                      }
-                    }}
-                    required
-                  />
+              </div>
 
-                  {preview && (
+              {/* Description */}
+              <div className="col-12">
+
+                <label
+                  className="form-label fw-semibold"
+                  htmlFor="c1d"
+                >
+                  Description
+                </label>
+
+                <textarea
+                  className="form-control"
+                  id="c1d"
+                  name="description"
+                  rows={3}
+                  placeholder="Enter category description"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  required
+                />
+
+              </div>
+
+              {/* Image Upload */}
+              <div className="col-12">
+
+                <label
+                  className="form-label fw-semibold"
+                  htmlFor="c1i"
+                >
+                  Image
+                </label>
+
+                <input
+                  className="form-control"
+                  id="c1i"
+                  type="file"
+                  name="image"
+                  accept="image/*"
+                  required
+                  onChange={(e) => {
+                    const file = e.target.files[0];
+
+                    if (file) {
+                      setImage(file);
+                      setPreview(URL.createObjectURL(file));
+                    }
+                  }}
+                />
+
+                {/* Image Preview */}
+                {preview && (
+                  <div className="mt-3">
+
                     <img
                       src={preview}
                       alt="Category Preview"
@@ -135,42 +174,47 @@ export default function AddCategory({ show, onClose, onSuccess }) {
                         width: "100px",
                         height: "100px",
                         objectFit: "cover",
-                        marginTop: "10px",
-                        borderRadius: "8px"
+                        borderRadius: "8px",
+                        border: "1px solid #dee2e6",
+                        padding: "4px",
                       }}
                     />
-                  )}
 
-                </div>
+                  </div>
+                )}
 
               </div>
-            </div>
-
-            <div className="modal-footer">
-
-              <button
-                type="button"
-                className="btn btn-light"
-                onClick={onClose}
-              >
-                Cancel
-              </button>
-
-              <button
-                type="submit"
-                className="btn btn-primary"
-              >
-                Save Category
-              </button>
 
             </div>
 
-          </form>
+          </div>
 
-        </div>
+          {/* Modal Footer */}
+          <div className="modal-footer">
+
+            <button
+              type="submit"
+              className="btn btn-sm btn-primary me-1"
+            >
+              Save category
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-sm btn-light border"
+              onClick={onClose}
+            >
+              Close
+            </button>
+
+          </div>
+
+        </form>
+
       </div>
-
-     
     </div>
+  </div>
+</>
+
   );
 }

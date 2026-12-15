@@ -4,6 +4,14 @@ import { Toaster } from 'react-hot-toast';
 
 import Login from './components/auth/Login';
 import UserLogin from './components/auth/UserLogin';
+
+//Customer Panel
+import CustomerMaster from './layouts/customer/CustomerMaster';
+import Home from './components/customer/Home';
+import Products from './components/customer/product/Products';
+import Categories from './components/customer/category/Categories';
+import Work from './components/customer/works/HowItWorks';
+
 // Admin Imports
 import Master from './layouts/admin/Master';
 import AdminDashboard from './components/admin/dashboard/Dashboard';
@@ -41,7 +49,17 @@ function App() {
                     <Route path='/login' element={<Login />} />
                     <Route path='/renter/login' element={<UserLogin />} />
                     {/* Admin Routes */}
-                    <Route path='/' element={<Master />}>
+
+                    <Route path='/' element={<CustomerMaster />}>
+                        <Route index element={<Home />} />
+                        <Route path='products' element={<Products />} />
+                        <Route path='categories' element={<Categories />} />
+                        <Route path='howitworks' element={<Work />} />
+                        
+                    </Route>
+
+
+                    <Route path='/admin' element={<Master />}>
                         <Route index element={<AdminDashboard />} />
 
                         <Route path='category/list' element={<ManageCategory />} />
